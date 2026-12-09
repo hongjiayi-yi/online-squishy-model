@@ -21,7 +21,12 @@ function main() {
   wx.onTouchStart(e => ui.onTouch('touchstart', e)); wx.onTouchMove(e => ui.onTouch('touchmove', e));
   wx.onTouchEnd(e => ui.onTouch('touchend', e)); wx.onTouchCancel(e => ui.onTouch('touchcancel', e));
   wx.onHide(() => ui.hidden(true)); wx.onShow(() => ui.hidden(false));
-  try { wx.showShareMenu({ menus: ['shareAppMessage'] }); wx.onShareAppMessage(() => ({ title: TOYS.title + (TOYS.subtitle || '') })); } catch (e) {}
+  const shareTitle = TOYS.title + (TOYS.subtitle || '');
+  try {
+    wx.showShareMenu({ menus: ['shareAppMessage', 'shareTimeline'] });
+    wx.onShareAppMessage(() => ({ title: shareTitle, imageUrl: 'share.jpg' }));
+    if (wx.onShareTimeline) wx.onShareTimeline(() => ({ title: shareTitle, imageUrl: 'share-timeline.jpg' }));
+  } catch (e) {}
   return ui;
 }
 let ui = null;

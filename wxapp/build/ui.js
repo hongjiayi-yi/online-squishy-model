@@ -223,7 +223,6 @@ export function startUI({ title, subtitle, sections, canvas2d, loadImage, dpr, m
     const cx0 = bx + (wCoin - (16 + 6 + cwT)) / 2;
     drawCoin(cx0 + 8, py + ph / 2, 8);
     text(save.coins, cx0 + 22, py + ph / 2 + 0.5, 13, '#a96800', 'left', true);
-    st.hits.push({ x: bx, y: py, w: wCoin, h: ph, id: 'open-coin-tip' });
 
     // 图鉴胶囊
     bx += wCoin + gapB;
@@ -600,7 +599,6 @@ export function startUI({ title, subtitle, sections, canvas2d, loadImage, dpr, m
     else if (id === 'open-dex') { st.modal = 'dex'; }
     else if (id === 'open-ach') { st.modal = 'ach'; st.achScroll = 0; }
     else if (id === 'open-settings') { st.modal = 'settings'; }
-    else if (id === 'open-coin-tip') { showToast('捏捏任意玩具蓄满进度或领取成就均可免费得金币', 2200); }
     else if (id === 'modal-close') { st.modal = null; st.modalToy = null; }
     else if (id === 'tab-dex') { st.modal = 'dex'; }
     else if (id === 'tab-ach') { st.modal = 'ach'; st.achScroll = 0; }
