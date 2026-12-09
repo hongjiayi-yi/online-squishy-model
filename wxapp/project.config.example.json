@@ -1,9 +1,9 @@
 {
-  "description": "电子捏捏 微信小游戏",
+  "description": "电子捏捏乐解压组合 微信小游戏",
   "miniprogramRoot": "minigame/",
   "compileType": "game",
   "appid": "你的小游戏AppID",
-  "projectname": "nienie",
+  "projectname": "电子捏捏乐解压组合",
   "libVersion": "3.5.8",
   "setting": {
     "es6": false,

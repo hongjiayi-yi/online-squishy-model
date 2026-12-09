@@ -31,7 +31,9 @@ function adapt(now) {
 export const requestAnimationFrame = f => G.requestAnimationFrame(() => { const t = performance.now(); adapt(t); f(t); if (afterFrame) afterFrame(); });      // 降清晰度要在画这一帧之前做：改画布大小会把画布清空，画完再改的话这一帧就是一下黑屏
 export const cancelAnimationFrame = id => G.cancelAnimationFrame(id);
 export const matchMedia = () => ({ matches: true, addEventListener() {}, removeEventListener() {} });
-export const navigator = { userAgent: 'wx-miniprogram', vibrate() { try { wx.vibrateShort({ type: 'light' }); } catch (e) {} } };
+let vibrateOn = true;
+export const setVibrate = v => { vibrateOn = !!v; };
+export const navigator = { userAgent: 'wx-miniprogram', vibrate() { if (!vibrateOn) return; try { wx.vibrateShort({ type: 'light' }); } catch (e) {} } };
 
 const canvasEl = {
   style: {},

@@ -30,8 +30,8 @@ for (const f of ['shim.js', 'ui.js', 'main.js']) writeFileSync(join(here, 'gen',
 const sections = [...html.matchAll(/<section>\s*<h2>(.*?)<\/h2>([\s\S]*?)<\/section>/g)].map(s => ({
   title: s[1], toys: [...s[2].matchAll(/data-toy="(\w+)" data-name="(.*?)"/g)].map(t => ({ toy: t[1], name: t[2] })),
 }));
-const title = html.match(/<title>(.*?)<\/title>/)[1];
-writeFileSync(join(here, 'gen/toys.js'), 'export default ' + JSON.stringify({ title, sections }, null, 1) + ';\n');
+const title = '电子捏捏乐', subtitle = '解压组合';
+writeFileSync(join(here, 'gen/toys.js'), 'export default ' + JSON.stringify({ title, subtitle, sections }, null, 1) + ';\n');
 
 // 录音：每段里“响”的位置表打进代码，mp3 文件本身放进小游戏包
 { const w = {}; new Function('window', 'atob', readFileSync(join(here, '../../sounds.js'), 'utf8'))(w, null);
