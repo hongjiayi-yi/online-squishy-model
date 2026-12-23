@@ -150,6 +150,18 @@
     <span class="badge">🐾 PAW CLUB · 今日情绪已打包</span>
   </div>
   <section>
+    <h2>🐾 店长主推</h2>
+    <div class="grid big">
+      <button class="card glass" data-toy="wangcai" data-name="店长旺财捏捏"><span class="thumb"></span><b>店长旺财捏捏</b></button>
+      <button class="card glass" data-toy="shuanghuang" data-name="双黄蛋爆浆咸鸭蛋"><span class="thumb"></span><b>双黄蛋爆浆咸鸭蛋</b></button>
+      <button class="card glass" data-toy="puff" data-name="脆巧泡芙捏捏"><span class="thumb"></span><b>脆巧泡芙捏捏</b></button>
+      <button class="card glass" data-toy="chocoRich" data-name="浓郁巧克力爆浆"><span class="thumb"></span><b>浓郁巧克力爆浆</b></button>
+      <button class="card glass" data-toy="milk" data-name="北海道特浓牛乳"><span class="thumb"></span><b>北海道特浓牛乳</b></button>
+      <button class="card glass" data-toy="cheese" data-name="芝士拉丝年糕"><span class="thumb"></span><b>芝士拉丝年糕</b></button>
+      <button class="card glass" data-toy="chestnut" data-name="大板栗捏捏"><span class="thumb"></span><b>大板栗捏捏</b></button>
+    </div>
+  </section>
+  <section>
     <h2>🐾 脆皮捏捏</h2>
     <div class="grid big">
       <button class="card glass" data-toy="crisp" data-name="脆皮捏捏"><span class="thumb"></span><b>脆皮捏捏</b></button>
@@ -159,11 +171,8 @@
       <button class="card glass" data-toy="donut" data-name="甜甜圈捏捏"><span class="thumb"></span><b>甜甜圈捏捏</b></button>
       <button class="card glass" data-toy="carrot" data-name="胡萝卜捏捏"><span class="thumb"></span><b>胡萝卜捏捏</b></button>
       <button class="card glass" data-toy="hotdog" data-name="热狗捏捏"><span class="thumb"></span><b>热狗捏捏</b></button>
-      <button class="card glass" data-toy="bread" data-name="面包捏捏"><span class="thumb"></span><b>面包捏捏</b></button>
       <button class="card glass" data-toy="ice" data-name="脆皮冰激凌"><span class="thumb"></span><b>脆皮冰激凌</b></button>
-      <button class="card glass" data-toy="egg" data-name="咸鸭蛋捏捏"><span class="thumb"></span><b>咸鸭蛋捏捏</b></button>
       <button class="card glass" data-toy="mango" data-name="芒果爆浆捏捏"><span class="thumb"></span><b>芒果爆浆捏捏</b></button>
-      <button class="card glass" data-toy="choco" data-name="巧克力脆球捏捏"><span class="thumb"></span><b>巧克力脆球捏捏</b></button>
       <button class="card glass" data-toy="melon" data-name="西瓜捏捏"><span class="thumb"></span><b>西瓜捏捏</b></button>
       <button class="card glass" data-toy="berry" data-name="草莓捏捏"><span class="thumb"></span><b>草莓捏捏</b></button>
       <button class="card glass" data-toy="apple" data-name="苹果片捏捏"><span class="thumb"></span><b>苹果片捏捏</b></button>
@@ -177,7 +186,6 @@
       <button class="card glass" data-toy="bead" data-name="粉珠捏捏"><span class="thumb"></span><b>粉珠捏捏</b></button>
       <button class="card glass" data-toy="pearl" data-name="蓝珠捏捏"><span class="thumb"></span><b>蓝珠捏捏</b></button>
       <button class="card glass" data-toy="brick" data-name="积木捏捏"><span class="thumb"></span><b>积木捏捏</b></button>
-      <button class="card glass" data-toy="butter" data-name="凡士林黄油条捏捏"><span class="thumb"></span><b>凡士林黄油条捏捏</b></button>
     </div>
   </section>
   <section>
@@ -695,6 +703,67 @@ function makeCatFace(squeezed) {
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   return tex;
 }
+
+function makeWangcaiFace(squeezed) {          // 店长旺财：小黑狗脸，画法同奶油小猫
+  const S = 2048, cv = document.createElement('canvas'); cv.width = cv.height = S;
+  const g = cv.getContext('2d'), K = S * 0.5 / Math.PI;
+  const P = (x, y, z) => {
+    const l3 = Math.hypot(x, y, z); x /= l3; y /= l3; z /= l3;
+    const th = Math.acos(z), l = Math.hypot(x, y) || 1;
+    return [(0.5 + x / l * th / Math.PI * 0.5) * S, (1 - (0.5 + y / l * th / Math.PI * 0.5)) * S];
+  };
+  const blob = (x, y, r, c0, c1) => {
+    const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, c0); gr.addColorStop(1, c1);
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  };
+  g.fillStyle = '#2e2622'; g.fillRect(0, 0, S, S);                                   // 黑毛
+  blob(S/2, S*0.58, S*0.3, 'rgba(130,100,76,.55)', 'rgba(130,100,76,0)');           // 肚皮提亮
+  const [mx, my] = P(0, 0.1, 1);
+  blob(mx, my, 0.3 * K, 'rgba(160,122,88,.55)', 'rgba(160,122,88,0)');               // 口鼻部浅棕
+  for (const sx of [-1, 1]) {
+    let [x, y] = P(sx * 0.66, 0.75, 0);                                              // 内耳
+    g.save(); g.translate(x, y); g.rotate(Math.atan2(y - S / 2, x - S / 2));
+    g.fillStyle = g.strokeStyle = '#b0705f'; g.lineWidth = 0.03 * K; g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(-0.09 * K, 0); g.lineTo(-0.27 * K, 0.21 * K); g.lineTo(-0.27 * K, -0.21 * K); g.closePath();
+    g.fill(); g.stroke(); g.restore();
+    [x, y] = P(sx * 0.52, 0.08, 1);                                                  // 腮红
+    blob(x, y, (squeezed ? 0.22 : 0.17) * K, `rgba(255,150,150,${squeezed ? .5 : .32})`, 'rgba(255,150,150,0)');
+    [x, y] = P(sx * 0.3, 0.36, 1);                                                   // 眼睛：琥珀色虹膜 + 黑瞳孔
+    if (squeezed) {
+      const a = 0.085 * K;
+      g.strokeStyle = '#f2d8b8'; g.lineWidth = 0.034 * K; g.lineCap = g.lineJoin = 'round';
+      g.beginPath(); g.moveTo(x + sx * a, y - a); g.lineTo(x - sx * a * 0.7, y); g.lineTo(x + sx * a, y + a); g.stroke();
+    } else {
+      g.fillStyle = '#a06a2c'; g.beginPath(); g.ellipse(x, y, 0.075 * K, 0.094 * K, 0, 0, 7); g.fill();
+      g.fillStyle = '#171210'; g.beginPath(); g.ellipse(x, y, 0.04 * K, 0.055 * K, 0, 0, 7); g.fill();
+      g.fillStyle = '#fff'; g.beginPath(); g.arc(x - 0.024 * K, y - 0.036 * K, 0.028 * K, 0, 7); g.fill();
+      g.beginPath(); g.arc(x + 0.028 * K, y + 0.032 * K, 0.012 * K, 0, 7); g.fill();
+    }
+  }
+  const [nx, ny] = P(0, 0.2, 1);                                                     // 鼻子嘴巴
+  g.fillStyle = '#171210'; g.beginPath(); g.ellipse(nx, ny, 0.055 * K, 0.042 * K, 0, 0, 7); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.75)'; g.beginPath(); g.arc(nx - 0.02 * K, ny - 0.016 * K, 0.013 * K, 0, 7); g.fill();
+  if (squeezed) {
+    g.fillStyle = '#e87a8a'; g.beginPath(); g.ellipse(nx, ny + 0.115 * K, 0.042 * K, 0.056 * K, 0, 0, 7); g.fill();
+  } else {
+    g.strokeStyle = '#d8bfa5'; g.lineWidth = 0.02 * K; g.lineCap = 'round';
+    for (const sx of [-1, 1]) { g.beginPath(); g.arc(nx + sx * 0.045 * K, ny + 0.045 * K, 0.045 * K, 0, Math.PI); g.stroke(); }
+  }
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  return tex;
+}
+const makePuffTex = () => bakeTex(512, 53, (dx, dy, dz) => {                        // 脆巧泡芙：金黄泡芙皮 + 巧克力淋面条纹
+  const q = breadShape(dx, dy, dz), k = sm01((q[3] - 0.05) / 0.5);
+  const base = [242 - 30 * k, 198 - 52 * k, 128 - 44 * k];
+  const choc = k > 0.45 && Math.sin(q[0] * 16 + Math.sin(dz * 5) * 1.5) > 0.05;
+  return choc ? [104, 60, 34] : base;
+});
+const makeMilkTex = () => bakeTex(64, 97, () => [255, 246, 228]);                   // 特浓牛乳条：奶白色
+const makeChestnutTex = () => bakeTex(256, 71, (dx, dy, dz) => {                    // 大板栗：深棕壳 + 浅色底部
+  const t = sm01((-dy - 0.05) / 0.55), v = 0.5 + 0.5 * Math.sin(dx * 9) * Math.sin(dz * 7);
+  return [146 + 86 * t - 10 * v, 92 + 104 * t - 8 * v, 52 + 98 * t - 5 * v];
+});
 
 const stain = new Float32Array(N);                  // 每个顶点被浆染了多少（0~1）
 const knead = new Float32Array(N);                  // 每个顶点被揉了多少（0~1）：越大，那里的颜色混得越匀
@@ -2980,6 +3049,14 @@ const TOYS = {
   apple:  { shape: appleShape, face: makeAppleTex, wax: true, waxSeeds: stackSeeds, clear: 0.8, tint: [0.9, 0.84, 0.86], feel: CLAY_FEEL, look: CLAY_LOOK },
   citrus: { shape: citrusShape, face: makeCitrusTex, wax: true, waxSeeds: stackSeeds, clear: 0.8, tint: [0.9, 0.84, 0.86], feel: CLAY_FEEL, look: CLAY_LOOK },
   egg:   { shape: eggShape, face: makeEggTex, wax: true, yolk: true, shellColor: 0xe3f1ea, tint: [0.9, 0.84, 0.78], feel: EGG_FEEL, look: CLAY_LOOK },   // 淡青色的鸭蛋壳
+  // ── 店长主推（旺财版新增，复用已有外形与手感）──
+  wangcai: { shape: bearShape, face: makeWangcaiFace },
+  shuanghuang: { shape: eggShape, face: makeEggTex, wax: true, yolk: true, shellColor: 0xd9efe2, tint: [0.95, 0.86, 0.72], feel: EGG_FEEL, look: CLAY_LOOK },
+  puff: { shape: breadShape, face: makePuffTex, wax: true, clear: 0.65, shellColor: 0x6b3a1e, tint: [0.88, 0.8, 0.76], feel: CLAY_FEEL, look: CLAY_LOOK },
+  chocoRich: { shape: chocoShape, face: makeChocoTex, wax: true, yolk: true, shellColor: 0x4a2812, juice: { color: 0x2b1206, atten: 0x1e0c04, stain: [0.025, 0.008, 0.003] }, tint: [0.85, 0.8, 0.78], feel: EGG_FEEL, look: CLAY_LOOK },
+  milk: { shape: butterShape, face: makeMilkTex, bag: 0.04, glass: 0.66, sound: 'gel', tint: [1.0, 0.96, 0.88], feel: BUTTER_FEEL, look: MALT_LOOK },
+  cheese: { shape: butterShape, face: makeButterTex, bag: 0.04, glass: 0.66, sound: 'gel', tint: [1.0, 0.92, 0.7], feel: BUTTER_FEEL, look: MALT_LOOK },
+  chestnut: { shape: chocoShape, face: makeChestnutTex, tint: [0.9, 0.82, 0.74], feel: CLAY_FEEL, look: CLAY_LOOK },
 };
 function loadToy(name) {
   const toy = TOYS[name]; toyName = name;
